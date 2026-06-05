@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoX AI | Premium Productivity Platform</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyber">
+    <!-- LOADER -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <h1 class="glitch" data-text="CHRONOX AI">CHRONOX AI</h1>
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+            <p class="loader-text">Initializing Neural Productivity Core...</p>
+        </div>
+    </div>
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="particles" id="particles"></div>
+    <div class="bg-glow"></div>
+
+    <!-- MAIN APP -->
+    <div class="main-container" id="app" style="display: none;">
+        <!-- NAVIGATION -->
+        <nav class="glass-nav">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></span>
+                    <span class="logo-text">CHRONOX <span class="neon-text">AI</span></span>
+                </div>
+            </div>
+            
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li class="active" data-page="timer-page"><i class="fa-solid fa-clock"></i> Focus</li>
+                    <li data-page="dashboard-page"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                    <li data-page="leaderboard-page"><i class="fa-solid fa-trophy"></i> Global</li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <div class="theme-switcher">
+                    <button id="themeBtn" title="Change Theme"><i class="fa-solid fa-palette"></i></button>
+                    <div class="theme-menu glass-card">
+                        <div class="theme-opt" data-theme="cyber" style="background: cyan;"></div>
+                        <div class="theme-opt" data-theme="minimal" style="background: white;"></div>
+                        <div class="theme-opt" data-theme="matrix" style="background: #00ff00;"></div>
+                        <div class="theme-opt" data-theme="crimson" style="background: #ff0000;"></div>
+                    </div>
+                </div>
+                <button id="fullscreenBtn" title="Focus Mode"><i class="fa-solid fa-expand"></i></button>
+                <button id="soundToggle" title="Mute/Unmute"><i class="fa-solid fa-volume-high"></i></button>
+                <div class="user-profile" id="userProfile">
+                    <button id="loginBtn" class="neon-btn-sm">Login</button>
+                    <div class="user-info" style="display: none;">
+                        <img src="" alt="User" id="userImg" class="user-avatar">
+                        <span id="userName">User</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PAGE CONTENT -->
+        <main class="content-area">
+            
+            <!-- TIMER PAGE -->
+            <section id="timer-page" class="page active">
+                <div class="timer-layout">
+                    <!-- LEFT SIDE: CONTROLS & STATS -->
+                    <div class="timer-sidebar">
+                        <div class="glass-card mode-switcher">
+                            <button class="mode-btn active" data-mode="stopwatch">Stopwatch</button>
+                            <button class="mode-btn" data-mode="pomodoro">Pomodoro</button>
+                        </div>
+
+                        <div class="glass-card stats-mini">
+                            <div class="stat-item">
+                                <span class="label">Session Streak</span>
+                                <span class="value" id="miniStreak">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="label">Productivity</span>
+                                <span class="value" id="miniScore">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card pomodoro-settings" style="display: none;">
+                            <h3>Intervals</h3>
+                            <div class="pomo-opts">
+                                <button class="pomo-opt active" data-time="25">Focus (25m)</button>
+                                <button class="pomo-opt" data-time="5">Short (5m)</button>
+                                <button class="pomo-opt" data-time="15">Long (15m)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTER: TIMER -->
+                    <div class="timer-main">
+                        <div class="circle-container">
+                            <svg class="progress-ring" viewBox="0 0 320 320">
+                                <circle class="progress-bg" cx="160" cy="160" r="145"></circle>
+                                <circle class="progress-ring-circle" id="progressRing" cx="160" cy="160" r="145"></circle>
+                            </svg>
+                            <div class="timer-display">
+                                <h1 id="timer">00:00:00<span class="ms">.000</span></h1>
+                                <p id="timerStatus" class="pulse-text">READY FOR ACTION</p>
+                            </div>
+                        </div>
+
+                        <div class="main-controls">
+                            <button id="resetBtn" class="control-btn reset"><i class="fa-solid fa-rotate-right"></i></button>
+                            <button id="startBtn" class="control-btn start"><i class="fa-solid fa-play"></i></button>
+                            <button id="lapBtn" class="control-btn lap"><i class="fa-solid fa-flag"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE: LAPS / HISTORY -->
+                    <div class="timer-laps">
+                        <div class="glass-card lap-container">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-list-ul"></i> Lap History</h3>
+                                <button id="exportCsv" class="icon-btn"><i class="fa-solid fa-download"></i></button>
+                            </div>
+                            <div class="lap-list-wrapper">
+                                <ul id="lapList">
+                                    <li class="empty-msg">No laps recorded yet.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DASHBOARD PAGE -->
+            <section id="dashboard-page" class="page">
+                <div class="dashboard-grid">
+                    <div class="glass-card ai-summary">
+                        <div class="ai-header">
+                            <i class="fa-solid fa-microchip ai-icon"></i>
+                            <h3>Neural Analysis</h3>
+                        </div>
+                        <div id="aiInsightText" class="ai-content">
+                            Analyzing your focus patterns... Start a session to see results.
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <h3><i class="fa-solid fa-fire"></i> Focus Streak</h3>
+                        <p class="big-stat" id="totalStreak">0 Days</p>
+                    </div>
+
+                    <div class="glass-card stat-card">
+                        <h3><i class="fa-solid fa-brain"></i> Avg. Focus</h3>
+                        <p class="big-stat" id="avgFocus">0m</p>
+                    </div>
+
+                    <div class="glass-card chart-card full-width">
+                        <div class="chart-header">
+                            <h3>Productivity Trends</h3>
+                            <div class="chart-controls">
+                                <button class="chart-tab active">Week</button>
+                                <button class="chart-tab">Month</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="productivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEADERBOARD PAGE -->
+            <section id="leaderboard-page" class="page">
+                <div class="glass-card leaderboard-container">
+                    <div class="leaderboard-header">
+                        <h2><i class="fa-solid fa-crown"></i> Global Productivity Elite</h2>
+                    </div>
+                    <div class="leaderboard-table-wrapper">
+                        <table id="leaderboardTable">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>User</th>
+                                    <th>Focus Hours</th>
+                                    <th>Streak</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardBody">
+                                <!-- Loaded from Firebase -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODALS -->
+    <div id="authModal" class="modal glass-card">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-box">
+                <h2 id="authTitle">Join ChronoX AI</h2>
+                <div class="auth-tabs">
+                    <button id="tabLogin" class="active">Login</button>
+                    <button id="tabSignup">Sign Up</button>
+                </div>
+                <form id="authForm">
+                    <input type="email" id="authEmail" placeholder="Neural Email" required>
+                    <input type="password" id="authPass" placeholder="Security Key" required>
+                    <button type="submit" id="authSubmit" class="neon-btn">Access Core</button>
+                </form>
+                <div class="divider"><span>OR</span></div>
+                <button id="googleLogin" class="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Continue with Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="notificationArea" class="notifications"></div>
+
+    <!-- SOUNDS (Hidden) -->
+    <audio id="soundStart" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="soundPause" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="soundLap" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2016/2016-preview.mp3"></audio>
+    <audio id="soundSuccess" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- App Logic -->
+    <script src="ai-engine.js"></script>
+    <script src="analytics.js"></script>
+    <script src="pomodoro.js"></script>
+    <script src="particles.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
